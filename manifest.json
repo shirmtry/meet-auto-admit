@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Meet Tự Duyệt",
+  "version": "1.0.0",
+  "description": "Tự bấm nhận khách trong phòng Google Meet bạn chọn, có hẹn giờ và giữ máy thức.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms", "power"],
+  "host_permissions": ["https://meet.google.com/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {
+    "default_title": "Meet Tự Duyệt",
+    "default_popup": "popup.html",
+    "default_icon": {"16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png"}
+  },
+  "icons": {"16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png"},
+  "content_scripts": [{
+    "matches": ["https://meet.google.com/*"],
+    "js": ["core.js", "admission.js", "content.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }],
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'self'"}
+}

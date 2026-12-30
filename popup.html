@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meet tự duyệt</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="core.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand-mark" aria-hidden="true">M<span>✓</span></div>
+      <div><h1>Meet tự duyệt</h1><p class="subtitle">Đón mọi người khi bạn vắng mặt</p></div>
+    </header>
+
+    <section class="status-card" aria-label="Trạng thái tự duyệt">
+      <div class="status-heading"><span id="status-dot" class="dot"></span><strong id="status-title">Đang tải…</strong><span id="power-badge" hidden>Giữ máy thức</span></div>
+      <p id="status-detail">Đang kiểm tra kết nối với tab Meet.</p>
+      <div class="status-footer"><span id="attempt-count">0 lần bấm nhận khách</span><span id="local-clock"></span></div>
+    </section>
+
+    <form id="settings-form">
+      <div class="field-heading"><label for="meeting">Phòng cần tự duyệt</label><button type="button" class="text-button" id="use-current">Lấy tab hiện tại</button></div>
+      <input id="meeting" name="meeting" type="text" placeholder="https://meet.google.com/abc-defg-hij" autocomplete="off" spellcheck="false" required aria-describedby="meeting-help">
+      <p class="hint" id="meeting-help">Chỉ tự duyệt đúng phòng bạn chọn.</p>
+
+      <fieldset>
+        <legend>Bắt đầu nhận khách</legend>
+        <div class="segmented">
+          <label><input type="radio" name="start-mode" value="now"><span>Ngay bây giờ</span></label>
+          <label><input type="radio" name="start-mode" value="scheduled" checked><span>Hẹn giờ</span></label>
+        </div>
+        <div id="start-fields"><label class="sr-only" for="start-at">Ngày giờ bắt đầu</label><input id="start-at" type="datetime-local"><p class="hint" id="schedule-description"></p></div>
+      </fieldset>
+
+      <label class="check-row"><input id="end-enabled" type="checkbox"><span>Tự dừng vào lúc</span></label>
+      <div id="end-fields" hidden><label class="sr-only" for="end-at">Ngày giờ tự dừng</label><input id="end-at" type="datetime-local"></div>
+
+      <div class="options">
+        <label class="check-row"><input id="keep-awake" type="checkbox" checked><span>Giữ máy thức khi đang chờ / nhận khách</span></label>
+        <label class="check-row"><input id="stay-in-call" type="checkbox" checked><span>Nhấn “Ở lại cuộc gọi” khi Meet hỏi</span></label>
+      </div>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+      <div class="actions"><button id="save" class="primary" type="submit">Bật theo lịch</button><button id="stop" class="secondary" type="button">Tắt tự duyệt</button></div>
+      <button id="open-meeting" class="open-button" type="button">Mở phòng Meet ↗</button>
+    </form>
+
+    <aside class="preflight"><strong>Trước khi đi</strong><p>Vào phòng bằng tài khoản chủ phòng, tắt mic/camera nếu muốn, rồi để tab Meet mở và máy có mạng. Extension không tự tham gia phòng.</p><p>Trong Meet: <strong>Cài đặt → Chung → tắt “Rời khỏi cuộc gọi không có ai tham gia”</strong>, nếu có. Làm bước này để phòng không tự thoát khi bạn đang chờ mọi người.</p><p>Không tắt máy hoặc gập nắp laptop. “Giữ máy thức” không ngăn được mọi chế độ ngủ do gập nắp.</p></aside>
+
+    <details><summary>Cách để mọi người vào thẳng, không cần duyệt</summary><p>Trong Meet, mở <strong>Quyền kiểm soát của người tổ chức → Quyền truy cập cuộc họp → Mở (Open)</strong>. Nếu có, tắt <strong>“Người tổ chức phải tham gia trước”</strong> và <strong>“Phòng chờ”</strong>. Tùy tài khoản và quản trị viên, các lựa chọn có thể khác.</p><p>Extension chỉ bấm nút nhận khách đang hiện trong phòng. Số lần bấm không phải số người đã vào thành công.</p></details>
+  </main>
+</body>
+</html>
